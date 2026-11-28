@@ -1,0 +1,152 @@
+:root{--c-read:#1f5a7a;--c-ai:#c0601a;--c-base:#7d8794;--bg:#f4f5f2;--card:#fff;--fg:#1f2421;--muted:#5d6660;--line:#d9ddd6;--accent:#2f5d8a;--accent-soft:#e3ecf5;--warn:#a4550f;--warn-soft:#fbeedd;--bad:#b4442f;--code:#f6f7f4}
+[hidden]{display:none !important}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:17px;line-height:1.75}
+.jspsych-content{max-width:820px;width:100%;text-align:left}
+.jspsych-display-element{min-height:100vh}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;display:grid;gap:12px;margin-bottom:16px}
+.box h2{margin:0;font-size:1.3rem}
+.box h3{margin:8px 0 0;font-size:1.08rem}
+.box p,.box ul,.box ol{margin:0}
+.box ol,.box ul{padding-left:1.4em}
+.muted{color:var(--muted);font-size:.92rem}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row-btns.end{justify-content:flex-end;margin:4px 0 24px}
+.jspsych-btn{font-size:16px}
+.jspsych-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.jspsych-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* 計時列（固定在畫面上方） */
+.timerbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;gap:16px;align-items:center;
+  background:#1f3550;color:#fff;padding:10px 20px;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.timerbar .tb-time{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:20px;font-weight:700;white-space:nowrap}
+.reader{padding-top:64px}
+.banner{position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:41;background:var(--warn-soft);color:var(--warn);
+  border:1px solid var(--warn);border-radius:10px;padding:8px 18px;font-weight:700}
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(20,30,40,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.overlay .box{max-width:520px;width:100%}
+
+/* 文本（Markdown 轉出的 HTML） */
+.unit h2{font-size:1.35rem}
+.reader pre,.stem pre,.mc pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:9px;padding:12px 14px;overflow-x:auto}
+.reader code,.stem code,.mc code{font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:15px}
+.reader pre code,.stem pre code,.mc pre code{font-size:15px;line-height:1.6;white-space:pre}
+.reader :not(pre)>code,.stem :not(pre)>code,.mc :not(pre)>code{background:var(--code);padding:1px 5px;border-radius:4px}
+.reader table{border-collapse:collapse;font-size:.95rem}
+.reader th,.reader td{border-bottom:1px solid var(--line);padding:5px 10px;text-align:left}
+.attrib{font-size:.85rem}
+.outline ul{display:grid;gap:4px}
+details textarea{width:100%;box-sizing:border-box;font-size:13px;margin-top:6px}
+
+/* 測驗 */
+.item .stem{display:grid;gap:10px}
+.item .stem p{margin:0}
+.mc{display:grid;gap:8px}
+.mc-opt{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:start;border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer}
+.mc-opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.mc-opt input{margin-top:6px}
+.mc-key{font-weight:700}
+.mc-body{min-width:0}
+textarea.scratch{width:100%;font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:15px;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;box-sizing:border-box;background:var(--code)}
+.conf{display:grid;gap:4px}
+.conf input[type=range]{width:100%}
+.conf-scale{display:flex;justify-content:space-between;font-size:.9rem}
+.err{color:var(--bad);font-weight:700;margin:0}
+
+/* 表單 */
+.form-grid{display:grid;gap:14px}
+.q,label.q{font-weight:600;display:block}
+.q-block{display:grid;gap:6px;padding:4px 0}
+.q-block.invalid{outline:2px solid var(--bad);outline-offset:4px;border-radius:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px 18px}
+.opts.col{flex-direction:column;gap:6px}
+.opts.invalid{outline:2px solid var(--bad);outline-offset:4px;border-radius:6px}
+input[type=text],input[type=number]{font-size:16px;padding:5px 9px;border:1px solid var(--line);border-radius:8px}
+input[type=text]{width:100%;max-width:520px;box-sizing:border-box}
+input[type=number]{width:110px}
+.q-block textarea{width:100%;box-sizing:border-box;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+input.other{margin-top:4px}
+.likert-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.likert-row .lk{display:flex;flex-direction:column;align-items:center;font-size:.9rem;min-width:28px}
+
+/* 研究者設定頁 */
+.setup{max-width:760px;margin:40px auto;padding:0 16px}
+.setup fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.setup legend{font-weight:700;padding:0 6px}
+label.opt{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+label.opt span{display:grid}
+label.opt small{color:var(--muted);font-size:.85rem}
+.setup input[type=text]{width:260px}
+.setup textarea{width:100%;font-size:14px;box-sizing:border-box;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+
+/* 預覽模式：研究者用的跳頁按鈕 */
+.preview-next{position:fixed;right:18px;bottom:18px;z-index:70;background:#7a2e8a;color:#fff;border-color:#7a2e8a}
+
+/* 流程圖 */
+
+/* 基礎知識按鈕與視窗 */
+#preface-btn{position:fixed;left:18px;bottom:18px;z-index:55;background:#fff;border:1px solid #9aa7b4;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.92rem;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+#preface-btn:hover{background:#f2f5f8}
+.overlay .box.modal-scroll{max-width:760px;max-height:85vh;overflow:auto}
+
+/* 實驗流程：基礎知識分岔到兩個部分 */
+.fork{width:100%;height:100%}
+.pcard.read{border-color:var(--c-read)}.pcard.ai{border-color:var(--c-ai)}.pcard.base{border-color:var(--c-base)}
+.dot.read{background:var(--c-read)}.dot.ai{background:var(--c-ai)}
+
+/* 問卷分區 */
+.sect{border:1px solid #d5dbe1;border-left:5px solid #7d8794;border-radius:4px;padding:6px 16px 14px;background:#fbfaf7;display:grid;gap:14px}
+.sect h3{margin:8px 0 0;font-size:1.05rem;padding-bottom:6px;border-bottom:1px solid #e3e6ea}
+
+/* 筆記區（學習步驟） */
+.notes{box-sizing:border-box;position:fixed;top:56px;right:0;bottom:0;width:var(--notes-w,330px);z-index:50;background:#fbfaf7;border-left:1px solid #d5dbe1;display:flex;flex-direction:column;padding:10px 12px 70px;gap:6px;box-shadow:-2px 0 8px rgba(0,0,0,.06)}
+.notes-head{display:flex;justify-content:space-between;align-items:center}
+.notes-tip{font-size:.8rem;margin:0;line-height:1.45}
+.notes textarea{flex:1;width:100%;box-sizing:border-box;resize:none;font-size:.95rem;line-height:1.5;padding:8px;border:1px solid #c9d1d9;border-radius:6px;font-family:inherit}
+.notes-toggle{background:#fff;border:1px solid #9aa7b4;border-radius:6px;padding:3px 10px;cursor:pointer;font-size:.85rem}
+.notes.closed{width:auto;bottom:auto;padding:8px;border-radius:0 0 0 8px;border-bottom:1px solid #d5dbe1}
+.notes.closed .notes-tip,.notes.closed textarea,.notes.closed .notes-head b{display:none}
+/* 筆記打開時，整個內容區往左讓出筆記的寬度；文本欄本身的寬度不變 */
+body.with-notes .jspsych-content-wrapper{padding-right:var(--notes-w,330px);box-sizing:border-box}
+.notes-grip{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2}
+.notes-grip::after{content:'';position:absolute;left:4px;top:50%;width:3px;height:44px;margin-top:-22px;border-radius:2px;background:#b3bcc6}
+.notes-grip:hover::after,.notes.dragging .notes-grip::after{background:#5b6b7b}
+.notes.dragging,body.notes-dragging{user-select:none}
+.notes.closed .notes-grip{display:none}
+@media (max-width:900px){body.with-notes .jspsych-content-wrapper{padding-right:0}.notes{width:min(var(--notes-w,330px),85vw)}}
+
+/* 每部分的流程圖（和實驗流程頁同樣的卡片） */
+/* 頁面上方的「第 X 部分」小標 */
+.label{font-size:.85rem;font-weight:700;color:var(--muted);letter-spacing:.03em;margin-bottom:-6px}
+.err.end{text-align:right;margin:0 0 8px}
+
+/* ===== 流程卡片（實驗流程頁、每部分開頭）===== */
+.pcard{background:#fbfaf7;border-left:5px solid var(--c-base);border-radius:3px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1.4;min-width:0}
+.pcard small{font-size:.75rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.pcard b{font-size:1rem;line-height:1.35}
+.pcard span{font-size:.84rem;color:#555;margin-top:2px}
+.dot.base{background:var(--c-base)}
+
+/* 每部分開頭：一排五張卡片；學習的兩步比較寬 */
+.flow{display:flex;align-items:stretch;gap:4px;margin:4px 0 2px}
+.flow .pcard{flex:1 1 auto;padding:10px 12px}
+.flow .pcard b{white-space:nowrap}
+.flow .pcard span{font-size:.8rem}
+.farrow{display:flex;align-items:center;color:#8a96a3;font-size:1rem;flex:0 0 auto}
+
+/* 實驗流程頁：基礎知識分岔到兩個部分，再合到測驗 */
+.branch{display:grid;grid-template-columns:118px 34px minmax(0,1fr) 34px 136px;align-items:center;margin:6px 0 4px}
+.branch .side{align-self:center}
+.fork{width:100%;height:100%;display:block}
+.bparts{display:grid;gap:14px}
+.prow{display:grid;gap:6px}
+.plabel{font-weight:700;font-size:.92rem}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.legend{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px;font-size:.95rem;line-height:1.6}
+.legend li{display:grid;grid-template-columns:14px 1fr;gap:8px;align-items:baseline}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;transform:translateY(1px)}
+
+@media (max-width:720px){
+  .flow{flex-direction:column}.farrow{transform:rotate(90deg);justify-content:center}
+  .branch{grid-template-columns:1fr;gap:8px}.fork{display:none}.pcards{grid-template-columns:1fr}
+}
